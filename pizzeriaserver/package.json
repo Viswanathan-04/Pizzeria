@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express-gateway": "^1.16.11",
+    "mongoose": "^8.19.2"
+  }
+}

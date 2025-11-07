@@ -1,0 +1,67 @@
+import Header from "./Components/Header";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { loginSuccess, logout } from "./Redux/AuthSlice";
+import { useDispatch } from "react-redux";
+
+import Home from "./Components/Home";
+import OrderPizza from "./Components/OrderPizza";
+import BuildYourPizza from "./Components/BuildYourPizza";
+import ShoppingCart from "./Components/ShoppingCart";
+import Footer from "./Components/Footer";
+import Login from "./Components/Login";
+import axios from "axios";
+import OrderSuccess from "./Components/OrderSuccess";
+import CustomizePizza from "./Components/CustomizePizza";
+
+function App() {
+  const dispatch = useDispatch();
+  useEffect(() => {
+    const checkLoginStatus = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        if (!token) return;
+
+        const loggedIn = localStorage.getItem("isLoggedIn");
+        if (loggedIn === 'false') return;
+
+        const response = await axios.get(`${process.env.REACT_APP_BASE_URL}/users/profile`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
+        response.status === 200 ? 
+          loggedIn && dispatch(
+            loginSuccess({
+              emailId: response.data.emailId,
+              token,
+            })
+          )
+          : 
+          dispatch(logout());
+                
+      } catch (error) {}
+    };
+    checkLoginStatus();
+  }, [dispatch]);
+
+  return (
+    <div className="App bg-light">
+      <Router>
+        <Header/>
+        <Routes>
+          <Route index element={<Home/>} />
+          <Route path="/" element={<Home/>} />
+          <Route path="/order" element={<OrderPizza/>} />
+          <Route path="/customize" element={<BuildYourPizza/>} />
+          <Route path="/custom" element={<CustomizePizza/>} />
+          <Route path="/cart" element={<ShoppingCart/>} />
+          <Route path="/login" element={<Login/>} />
+          <Route path="/ordersuccess" element={<OrderSuccess/>} />
+        </Routes>
+        <Footer/>
+      </Router>
+    </div>
+  );
+}
+
+export default App;

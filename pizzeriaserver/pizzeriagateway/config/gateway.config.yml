@@ -1,0 +1,78 @@
+http:
+  port: 7000
+admin:
+  port: 9876
+  host: localhost
+apiEndpoints:
+  pizzas:
+    host: localhost
+    paths: '/pizzas/*'
+  ingredients:
+    host: localhost
+    paths: '/ingredients/*'
+  cart:
+    host: localhost
+    paths: '/cart/*'
+  users:
+    host: localhost
+    paths: '/users/*'
+serviceEndpoints:
+  pizzas:
+    url: 'http://localhost:7001/'
+  ingredients:
+    url: 'http://localhost:7001/'
+  cart:
+    url: 'http://localhost:7001/'
+  users:
+    url: 'http://localhost:7002'
+policies:
+  - basic-auth
+  - cors
+  - expression
+  - key-auth
+  - log
+  - oauth2
+  - proxy
+  - rate-limit
+pipelines:
+  pizzas:
+    apiEndpoints:
+      - pizzas
+    policies:
+    # Uncomment `key-auth:` when instructed to in the Getting Started guide.
+    # - key-auth:
+      - proxy:
+          - action:
+              serviceEndpoint: pizzas
+              changeOrigin: true
+  ingredients:
+    apiEndpoints:
+      - ingredients
+    policies:
+    # Uncomment `key-auth:` when instructed to in the Getting Started guide.
+    # - key-auth:
+      - proxy:
+          - action:
+              serviceEndpoint: ingredients
+              changeOrigin: true
+  cart:
+    apiEndpoints:
+      - cart
+    policies:
+    # Uncomment `key-auth:` when instructed to in the Getting Started guide.
+    # - key-auth:
+      - proxy:
+          - action:
+              serviceEndpoint: cart
+              changeOrigin: true
+  users:
+    apiEndpoints:
+      - users
+    policies:
+    # Uncomment `key-auth:` when instructed to in the Getting Started guide.
+    # - key-auth:
+      - cors:
+      - proxy:
+          - action:
+              serviceEndpoint: users
+              changeOrigin: true

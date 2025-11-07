@@ -1,0 +1,44 @@
+.paragraph {
+    font-size: 1.2rem;
+}
+.cart-button {
+    border: none;
+    transition: 0.3s ease;
+}
+.cart-button:hover {
+    box-shadow: 0px 0px 20px wheat;
+}
+.pizza-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+.my-container {
+    height: auto;
+    min-height: 77vh;
+}
+.showandhide {
+    opacity: 0; 
+    animation: visible 2s alternate infinite;
+}
+.animate {
+    opacity: 0; 
+    animation: visible 3s linear forwards;
+}
+.animate-1 {
+    opacity: 0; 
+    animation: visible 6s linear 3s forwards;
+}
+@keyframes visible {
+    0%{
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+@media screen and (max-width: 1024px) {
+    .pizza-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}

@@ -1,27 +1,24 @@
-var bcrypt = require('bcryptjs');
-var jwt = require('jsonwebtoken');
+var jwt = require("jsonwebtoken");
+require("dotenv").config();
 
-function generateAccessToken(payload) {
-    return jwt.sign(payload, process.env.ACCESS_TOKEN_SECRET, {expiresIn: '30m'});
+function generateAccessToken(user) {
+  return jwt.sign(user, process.env.ACCESS_TOKEN_SECRET, { expiresIn: "15m" });
 }
 
-const authenticateUser = ((req, res, next) => {
-    try {      
-        const authHeader = req.headers["authorization"];
-        const authToken = authHeader && authHeader.split(' ')[1]
-        if (authToken === null) {
-            return res.status(401).send("No Authorization Token");
-        }
+function authenticateUser(req, res, next) {
+  const authHeader = req.headers["authorization"];
+  const token = authHeader && authHeader.split(" ")[1];
 
-        jwt.verify(authToken, process.env.ACCESS_TOKEN_SECRET, (err, response) => {
-            if (err) return res.sendStatus(401).send(err);
-            req.user = response;
-            next();
-        });
-    }
-    catch (error) {
-        res.sendStatus(500);
-    }
-});
+  if (!token) return res.sendStatus(401);
 
-module.exports = { generateAccessToken, authenticateUser }
+  jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, (err, user) => {
+    if (err) {      
+      return res.sendStatus(403)
+    };
+
+    req.user = user;
+    next();
+  });
+}
+
+module.exports = { generateAccessToken, authenticateUser };

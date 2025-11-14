@@ -101,7 +101,7 @@ function CustomizePizza() {
                     {ingredient.tname} - ₹{ingredient.price.toFixed(2)}
                   </td>
                   <td>
-                    <input type="checkbox" id={`add_${ingredient._id}`} className="m-2" checked={addon.includes(ingredient.tname) || (selectedPizza && selectedPizza.topping.includes(ingredient.tname))} disabled = {selectedPizza && selectedPizza.topping.includes(ingredient.tname)} onChange={() => addItem(ingredient)}/>
+                    <input type="checkbox" id={`add_${ingredient._id}`} className="m-2" checked={addon.includes(ingredient.tname) || (selectedPizza?.topping?.includes(ingredient.tname) ?? false)} disabled = {selectedPizza && selectedPizza.topping.includes(ingredient.tname)} onChange={() => addItem(ingredient)}/>
                     <label htmlFor={`add_${ingredient._id}`} className="text-warning"> Add </label>
                   </td>
                 </tr>

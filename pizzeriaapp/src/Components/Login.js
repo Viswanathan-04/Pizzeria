@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { loginSuccess, logout } from "../Redux/AuthSlice";
 import { updateCart, clearCart } from "../Redux/CartSlice";
 
@@ -9,7 +9,7 @@ function Login() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { isLoggedIn, emailId } = useSelector((state) => state.auth);
+  const { isLoggedIn, emailId, fullName } = useSelector((state) => state.auth);
   const items = useSelector((state) => state.cart.items);
   const [email, setEmail] = useState("");
   const [password, setPass] = useState("");
@@ -44,6 +44,7 @@ function Login() {
         loginSuccess({
           emailId: email,
           token,
+          fullName: response.data.fullName
         })
       );
       console.log(items.length);
@@ -60,7 +61,7 @@ function Login() {
       
       navigate("/cart");
     } catch (error) {
-      await localStorage.setItem("token", null);
+      await window.cookieStore.set("token", null);
       alert(error.response?.data || "Login failed");
     }
   };
@@ -68,7 +69,7 @@ function Login() {
   return isLoggedIn === 'false' ? (
     <div className="container-md text-center my-container">
       <div className="card col-md w-50 mx-auto m-5 pb-5 shadow">
-        <p className="h4 p-3 m-2">User Login</p>
+        <p className="h4 p-3 m-2 text-warning">User Login</p>
         <form className="d-flex flex-column align-items-center gap-4">
           <div className="text-start">
             <label htmlFor="emailid" className="col-md-12 my-1">Email ID</label>
@@ -79,6 +80,7 @@ function Login() {
             <input type="password" placeholder="Enter your Password" id="password" value={password} className="col-md-12 p-2 rounded-4 border-1" onChange={(e) => setPass(e.target.value)} />
           </div>
           <button className="btn btn-success px-5" onClick={handleLogin}>Login</button>
+          <p>Don't have an account? <Link to="/register" className="text-decoration-none text-warning p-0 m-0">Sign Up</Link></p>
         </form>
       </div>
     </div>
@@ -87,7 +89,7 @@ function Login() {
       <div className="card col w-50 mx-auto my-5 p-3 shadow">
         <img className="rounded-circle bg-dark mx-auto" alt="User Logo" style={{width: "150px"}} src="https://img.freepik.com/premium-vector/happy-man-profile-account-character_24877-83087.jpg?semt=ais_hybrid&w=740&q=80"></img>
         <p className="h4 p-2">Logged in as </p>
-        <p className="h5 p-2 text-success">{emailId}</p>
+        <p className="h5 p-2 text-success">{fullName}</p>
         <p className="h4 p-2">Your next delicious pizza is just a click away!</p>
         <button className="btn btn-success w-25 mx-auto p-2" onClick={() => {navigate('/order', { replace: true })}}>Order Pizza</button>
       </div>

@@ -16,15 +16,11 @@ function ShoppingCart() {
     const totalAmount = orderData.reduce((acc, item) => acc + item.totalPrice, 0);
 
     useEffect(() => {
-        localStorage.getItem("cart");
-    }, [])
-
-    useEffect(() => {
         const emailId = localStorage.getItem("emailId"); 
         if (emailId) {
             axios.get(`${process.env.REACT_APP_BASE_URL}/users/getorder?emailId=${emailId}`)
-            .then((response) => {
-                setData(response.data);
+            .then((response) => {               
+                setData(response.data.recentOrder);
             })
             .catch((error) => {
             });

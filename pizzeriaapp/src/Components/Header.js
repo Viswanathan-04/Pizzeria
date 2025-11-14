@@ -9,7 +9,7 @@ function Header() {
     const { isLoggedIn } = useSelector((state) => state.auth);
 
     return (
-        <div className="navbar-lg container-fluid rounded-bottom-4 bg-black d-flex flex-row px-0 justify-content-between py-2 position-sticky top-0 left-0 z-1 shadow-lg">
+        <div className="navbar-lg container-fluid bg-black d-flex flex-row px-0 justify-content-between py-2 position-sticky top-0 left-0 z-1 myshadow">
             <div className='row mx-0 my-auto'>
                 <Link to='/' className='col-md-5 text-decoration-none text-secondary d-flex flex-row justify-content-center gap-3'>
                     <div className='row'>

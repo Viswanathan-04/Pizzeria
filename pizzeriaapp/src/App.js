@@ -1,4 +1,5 @@
-import Header from "./Components/Header";
+import axios from "axios";
+
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { useEffect } from "react";
 import { loginSuccess, logout } from "./Redux/AuthSlice";
@@ -9,8 +10,8 @@ import OrderPizza from "./Components/OrderPizza";
 import BuildYourPizza from "./Components/BuildYourPizza";
 import ShoppingCart from "./Components/ShoppingCart";
 import Footer from "./Components/Footer";
+import Header from "./Components/Header";
 import Login from "./Components/Login";
-import axios from "axios";
 import OrderSuccess from "./Components/OrderSuccess";
 import CustomizePizza from "./Components/CustomizePizza";
 import Register from "./Components/Register";
